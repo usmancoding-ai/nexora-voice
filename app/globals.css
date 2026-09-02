@@ -48,10 +48,16 @@
 @media screen and (max-width: 520px) {
 
 .ai-bot{
-  width: 100% !important;
+  width: 95% !important;
+  margin: 0 auto;
 }
 .ai-secion{
 
   right: 0px;
+}
+
+.bg-emerald-600 {
+ 
+    margin-right: 10px;
 }
 }
