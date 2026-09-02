@@ -25,7 +25,7 @@ const messagesEndRef = useRef<HTMLDivElement>(null);
     }
   }, [messages, isOpen]);
 
-  const handleSend = async (e) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || loading) return;
 
