@@ -47,13 +47,13 @@ const messagesEndRef = useRef<HTMLDivElement>(null);
       } else {
         setMessages((prev) => [
           ...prev,
-          { role: "bot", text: "معذرت، کچھ مسئلہ ہوا ہے۔ براہ کرم دوبارہ کوشش کریں۔" }
+          { role: "bot", text: "Sorry, something went wrong. Please try again." }
         ]);
       }
     } catch (err) {
       setMessages((prev) => [
         ...prev,
-        { role: "bot", text: "کنکشن کا مسئلہ آ رہا ہے۔" }
+        { role: "bot", text: "Connection error. Please try again." }
       ]);
     } finally {
       setLoading(false);
