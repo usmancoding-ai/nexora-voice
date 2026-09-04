@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import NotificationPrompt from "@/components/NotificationPrompt";
 import './globals.css';
 import ChatWidget from "@/components/ChatWidget";
 export const metadata: Metadata = {
@@ -102,6 +103,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+       <NotificationPrompt /> 
         <ChatWidget />
         {children}
       </body>
