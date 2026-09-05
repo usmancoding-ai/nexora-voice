@@ -79,7 +79,7 @@ async function start() {
 
     const embeddingModel = await getWorkingEmbeddingModel();
 
-    const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+    const siteUrl = process.env.SITE_URL || "https://nexoravoice.ukdialer.online";
     console.log(`Scraping website from: ${siteUrl} ...`);
 
     const rawText = await getPageText(siteUrl);
