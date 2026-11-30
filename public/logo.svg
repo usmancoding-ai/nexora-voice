@@ -9,24 +9,18 @@
     </filter>
   </defs>
   
-  <!-- Main Group -->
   <g filter="url(#shadow)">
-    <!-- Stylized 'N' with soundwave cutout -->
     <g transform="translate(25, 20)">
-      <!-- Base N shape -->
       <path d="M 0,105 L 0,25 C 0,11.19 11.19,0 25,0 C 38.81,0 50,11.19 50,25 L 50,45 L 85,100 L 85,25 C 85,11.19 96.19,0 110,0 C 123.81,0 135,11.19 135,25 L 135,105 C 135,118.81 123.81,130 110,130 C 96.19,130 85,118.81 85,105 L 85,85 L 50,30 L 50,105 C 50,118.81 38.81,130 25,130 C 11.19,130 0,118.81 0,105 Z" fill="#0F172A"/>
       
-      <!-- Waveform overlay path (white soundwave cut) -->
+      <!-- Waveform overlay creates the soundwave cutout. -->
       <path d="M -5,82 Q 15,95 28,68 T 58,74 T 88,58 T 115,80 T 140,55" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Pulse dot -->
       <circle cx="58" cy="74" r="7" fill="#FFFFFF"/>
       <circle cx="58" cy="74" r="3.5" fill="#0F172A"/>
     </g>
 
-    <!-- 'exora' text -->
     <text x="175" y="128" font-family="system-ui, -apple-system, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="108" font-weight="900" fill="#0F172A" letter-spacing="-3">exora</text>
 
-    <!-- 'VOICE' text with wide tracking -->
     <text x="180" y="178" font-family="system-ui, -apple-system, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="400" fill="#0F172A" letter-spacing="18">VOICE</text>
   </g>
 </svg>

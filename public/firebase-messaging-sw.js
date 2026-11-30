@@ -1,9 +1,6 @@
-// public/firebase-messaging-sw.js
-
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(clients.claim()));
 
-// جب نوٹیفکیشن آئے تو اسکرین پر پاپ اپ دکھانا
 self.addEventListener("push", (event) => {
   let data = {};
   try {
@@ -23,7 +20,6 @@ self.addEventListener("push", (event) => {
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
-// نوٹیفکیشن پر کلک کرنے پر ویب سائٹ کھولنا
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(

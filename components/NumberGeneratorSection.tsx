@@ -37,7 +37,6 @@ export default function NumberGeneratorSection() {
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* Left Column: Information */}
           <div className="lg:col-span-6 space-y-6">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 border border-emerald-300 px-3.5 py-1 rounded-full">
               Intelligent Lead Creation
@@ -77,7 +76,6 @@ export default function NumberGeneratorSection() {
             </div>
           </div>
 
-          {/* Right Column: Live Interactive Demo Generator */}
           <div className="lg:col-span-6 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200">
               <div className="text-xs font-bold text-slate-800 uppercase tracking-wider">
@@ -151,7 +149,6 @@ export default function NumberGeneratorSection() {
                 <span>✨ Generate Sample Series</span>
               </button>
 
-              {/* Generated Output Box */}
               <div className="mt-4">
                 <div className="text-[11px] font-bold text-slate-500 mb-1 flex justify-between">
                   <span>Output Preview:</span>

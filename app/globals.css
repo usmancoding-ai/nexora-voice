@@ -12,7 +12,6 @@
   }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -27,7 +26,6 @@
   background: #94a3b8;
 }
 
-/* Subtle gradient animations */
 @keyframes pulse-subtle {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.85; transform: scale(1.02); }
@@ -37,7 +35,6 @@
   animation: pulse-subtle 4s ease-in-out infinite;
 }
 
-/* Custom glass light effect */
 .glass-panel {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);

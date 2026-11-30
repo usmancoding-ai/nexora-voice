@@ -7,7 +7,6 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           
-          {/* Col 1: Brand */}
           <div className="space-y-4 md:col-span-2">
             <Logo />
             <p className="text-slate-500 max-w-sm leading-relaxed mt-2">
@@ -18,7 +17,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Quick Links */}
           <div>
             <h4 className="font-bold text-slate-900 uppercase tracking-wider mb-3">Navigation</h4>
             <ul className="space-y-2">
@@ -31,7 +29,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Official Contact */}
           <div>
             <h4 className="font-bold text-slate-900 uppercase tracking-wider mb-3">Official Desk</h4>
             <ul className="space-y-2.5">

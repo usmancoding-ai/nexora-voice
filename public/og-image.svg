@@ -10,10 +10,8 @@
     </linearGradient>
   </defs>
 
-  <!-- Background -->
   <rect width="1200" height="630" fill="url(#bg)"/>
   
-  <!-- Subtle decorative grid -->
   <g stroke="#CBD5E1" stroke-width="1" opacity="0.4">
     <line x1="0" y1="100" x2="1200" y2="100"/>
     <line x1="0" y1="200" x2="1200" y2="200"/>
@@ -27,14 +25,11 @@
     <line x1="1000" y1="0" x2="1000" y2="630"/>
   </g>
 
-  <!-- Glow effect -->
   <circle cx="950" cy="200" r="280" fill="#22C55E" opacity="0.12" filter="blur(60px)"/>
   <circle cx="250" cy="450" r="250" fill="#0F172A" opacity="0.06" filter="blur(60px)"/>
 
-  <!-- Logo Group -->
   <g transform="translate(80, 70)">
     <g transform="scale(0.8)">
-      <!-- Base N -->
       <path d="M 0,105 L 0,25 C 0,11.19 11.19,0 25,0 C 38.81,0 50,11.19 50,25 L 50,45 L 85,100 L 85,25 C 85,11.19 96.19,0 110,0 C 123.81,0 135,11.19 135,25 L 135,105 C 135,118.81 123.81,130 110,130 C 96.19,130 85,118.81 85,105 L 85,85 L 50,30 L 50,105 C 50,118.81 38.81,130 25,130 C 11.19,130 0,118.81 0,105 Z" fill="#0F172A"/>
       <path d="M -5,82 Q 15,95 28,68 T 58,74 T 88,58 T 115,80 T 140,55" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>
       <circle cx="58" cy="74" r="7" fill="#FFFFFF"/>
@@ -46,7 +41,6 @@
     <text x="530" y="49" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#166534" text-anchor="middle">OFFICIAL SOFTWARE</text>
   </g>
 
-  <!-- Title & Subtitle -->
   <text x="80" y="255" font-family="system-ui, sans-serif" font-size="52" font-weight="900" fill="#0F172A" letter-spacing="-1">
     WhatsApp Filter Pro &amp; Validator
   </text>
@@ -60,21 +54,16 @@
     Country-wise number series generator, 99.9% active detection &amp; 0% ban risk.
   </text>
 
-  <!-- Feature Tags -->
   <g transform="translate(80, 480)">
-    <!-- Tag 1 -->
     <rect x="0" y="0" width="220" height="52" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="110" y="33" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">⚡ 50+ Multi-SIM Pool</text>
     
-    <!-- Tag 2 -->
     <rect x="240" y="0" width="240" height="52" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="360" y="33" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">🌍 Country Generator</text>
 
-    <!-- Tag 3 -->
     <rect x="500" y="0" width="220" height="52" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="610" y="33" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">🛡 Anti-Ban Shield</text>
 
-    <!-- Tag 4 -->
     <rect x="740" y="0" width="280" height="52" rx="14" fill="#0F172A"/>
     <text x="880" y="33" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#22C55E" text-anchor="middle">📞 +92 306 4814886</text>
   </g>

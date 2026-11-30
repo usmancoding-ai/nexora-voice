@@ -16,7 +16,6 @@ useEffect(() => {
         return () => clearTimeout(timer);
       } else if (Notification.permission === "granted") {
         setSubscribed(true);
-        // اگر پہلے سے الاؤ ہے تو ٹوکن ڈیٹا بیس میں سیو کریں
         requestNotificationPermission().then((token) => {
           if (token) {
             fetch("/api/notifications/subscribe", {
@@ -37,7 +36,6 @@ useEffect(() => {
       setSubscribed(true);
       setShowPrompt(false);
 
-      // MongoDB میں ٹوکن سیو کروائیں
       await fetch("/api/notifications/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

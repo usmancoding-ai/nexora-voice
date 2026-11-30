@@ -7,7 +7,6 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: ".env.local" });
 
-// 1. Mongoose Schema
 const ChunkSchema = new mongoose.Schema({
   pageUrl: { type: String, required: true },
   text: { type: String, required: true },
@@ -19,7 +18,6 @@ const KnowledgeChunk = mongoose.models.KnowledgeChunk || mongoose.model("Knowled
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-// 2. گوگل سے دستیاب ماڈل معلوم کرنے کا فنکشن
 async function getWorkingEmbeddingModel() {
   try {
     const res = await axios.get(
@@ -41,7 +39,6 @@ async function getWorkingEmbeddingModel() {
   return genAI.getGenerativeModel({ model: "embedding-001" });
 }
 
-// 3. ویب سائٹ سے ٹیکسٹ نکالنا
 async function getPageText(url) {
   try {
     const { data: html } = await axios.get(url);
@@ -54,7 +51,6 @@ async function getPageText(url) {
   }
 }
 
-// 4. ٹیکسٹ کو ٹکڑوں میں تقسیم کرنا
 function splitIntoChunks(text, chunkSize = 350, overlap = 40) {
   const words = text.split(" ");
   const chunks = [];
@@ -67,7 +63,6 @@ function splitIntoChunks(text, chunkSize = 350, overlap = 40) {
   return chunks;
 }
 
-// 5. مین اسکرپٹ
 async function start() {
   try {
     console.log("Connecting to MongoDB...");
@@ -105,11 +100,10 @@ fs.writeFileSync("lib/websiteKnowledge.json", JSON.stringify(chunks, null, 2));
         embedding: vectorValues
       });
 
-      // 1 سیکنڈ کا وقفہ
       await new Promise((resolve) => setTimeout(resolve, 1000));
     }
 
-    console.log("\n✅ زبردست! سارا ڈیٹا کامیابی سے MongoDB میں Save ہو گیا ہے۔");
+    console.log("\nAll data was saved to MongoDB successfully.");
   } catch (error) {
     console.error("Execution Error:", error.message || error);
   } finally {

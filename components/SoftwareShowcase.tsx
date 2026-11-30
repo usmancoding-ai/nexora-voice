@@ -28,7 +28,6 @@ export default function SoftwareShowcase() {
     <section id="workspace-preview" className="py-20 bg-white border-y border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 border border-emerald-300 px-3.5 py-1 rounded-full">
             Real Software Workspace
@@ -41,13 +40,10 @@ export default function SoftwareShowcase() {
           </p>
         </div>
 
-        {/* Software Frame (Modern Professional Layout) */}
         <div className="max-w-6xl mx-auto bg-slate-900 text-slate-100 rounded-3xl border border-slate-700 shadow-2xl overflow-hidden font-sans">
           
-          {/* Top Bar Header */}
           <div className="bg-slate-950 px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
             
-            {/* App Title and User Badge */}
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
                 <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 flex items-center justify-center text-[9px] font-black text-slate-950">✓</span>
@@ -58,7 +54,6 @@ export default function SoftwareShowcase() {
               </span>
             </div>
 
-            {/* Telemetry Stats Bar */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-medium text-slate-300">
               <span className="bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800 text-emerald-400">
                 🖥 Windows: <strong className="text-white">1 / 1</strong>
@@ -74,7 +69,6 @@ export default function SoftwareShowcase() {
               </span>
             </div>
 
-            {/* Quick Actions */}
             <div className="flex items-center gap-2">
               <button className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5">
                 <span>+ Link New WhatsApp</span>
@@ -82,7 +76,6 @@ export default function SoftwareShowcase() {
             </div>
           </div>
 
-          {/* Subheader: Auto-Pool Status */}
           <div className="bg-slate-900/90 px-6 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-3">
               <span className="px-3 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800/80 rounded-lg font-bold flex items-center gap-1.5">
@@ -99,10 +92,8 @@ export default function SoftwareShowcase() {
             </div>
           </div>
 
-          {/* 3 Step Working Panels */}
           <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 bg-slate-900/60">
             
-            {/* STEP 1: Country & SIM Network Generator */}
             <div className="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 pb-2 border-b border-slate-800">
@@ -173,7 +164,6 @@ export default function SoftwareShowcase() {
               </div>
             </div>
 
-            {/* STEP 2: Pool SIMs Telemetry */}
             <div className="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 pb-2 border-b border-slate-800">
@@ -187,7 +177,6 @@ export default function SoftwareShowcase() {
                     <span>Auto-Save: <strong className="text-emerald-400">Local DB Active</strong></span>
                   </div>
 
-                  {/* Connected Account Card */}
                   <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -213,7 +202,6 @@ export default function SoftwareShowcase() {
               </div>
             </div>
 
-            {/* STEP 3: Execute Task */}
             <div className="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 pb-2 border-b border-slate-800">
@@ -257,7 +245,6 @@ export default function SoftwareShowcase() {
 
           </div>
 
-          {/* Unified Progress Tracker */}
           <div className="px-6 py-4 bg-slate-950 border-t border-slate-800">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-2">
               <span className="flex items-center gap-2">
@@ -271,10 +258,8 @@ export default function SoftwareShowcase() {
             </div>
           </div>
 
-          {/* Output Results Double Column (Active vs Inactive) */}
           <div className="p-6 bg-slate-950/90 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-6">
             
-            {/* Left: Active WhatsApp Numbers */}
             <div className="bg-slate-900 p-4 rounded-2xl border border-emerald-900/60 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
@@ -306,7 +291,6 @@ export default function SoftwareShowcase() {
               </div>
             </div>
 
-            {/* Right: Inactive / Not on WhatsApp */}
             <div className="bg-slate-900 p-4 rounded-2xl border border-rose-950/60 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">

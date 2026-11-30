@@ -89,7 +89,6 @@ export default function BuyForm() {
     <section id="license-booking" className="py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 border border-emerald-300 px-3.5 py-1 rounded-full">
             Instant Access &amp; License Desk
@@ -102,7 +101,6 @@ export default function BuyForm() {
           </p>
         </div>
 
-        {/* Feature Pill Banners for Background Safe & Mobile Safe */}
         <div className="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">
@@ -130,16 +128,14 @@ export default function BuyForm() {
             </span>
             <div>
               <div className="font-bold text-slate-900">Use Mobile Phone Freely</div>
-              <div className="text-[11px] text-slate-500">WhatsApp call &amp; chat safely use karein</div>
+              <div className="text-[11px] text-slate-500">Use WhatsApp for calls and chats as usual.</div>
             </div>
           </div>
         </div>
 
-        {/* Main Card Container */}
         <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
           
           {status === 'success' && bookingReceipt ? (
-            /* SUCCESS CONFIRMATION RECEIPT */
             <div className="p-8 sm:p-12 text-center">
               <div className="w-16 h-16 bg-emerald-100 border border-emerald-300 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -156,10 +152,9 @@ export default function BuyForm() {
               </h3>
 
               <p className="text-slate-600 text-sm max-w-lg mx-auto mt-2">
-                Shukriya <strong>{bookingReceipt.clientName}</strong>! Aapki request register kar li gayi hai aur confirmation notification <strong>info.nexoravoice@gmail.com</strong> par queue kardi gayi hai.
+                Thank you, <strong>{bookingReceipt.clientName}</strong>! Your request has been registered, and the confirmation notification has been queued for <strong>info.nexoravoice@gmail.com</strong>.
               </p>
 
-              {/* Receipt Summary Card */}
               <div className="mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-6 text-left max-w-lg mx-auto">
                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 pb-2 border-b border-slate-200">
                   License &amp; Hardware Summary
@@ -185,7 +180,6 @@ export default function BuyForm() {
                 </dl>
               </div>
 
-              {/* Direct WhatsApp Call to Action */}
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
                   href={constructWhatsAppUrl()}
@@ -209,10 +203,8 @@ export default function BuyForm() {
 
             </div>
           ) : (
-            /* BOOKING FORM INPUTS */
             <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-6">
               
-              {/* Form Title & Top Banner */}
               <div className="border-b border-slate-100 pb-4">
                 <h3 className="text-xl font-bold text-slate-900">
                   License &amp; Multi-SIM Setup Form
@@ -222,7 +214,6 @@ export default function BuyForm() {
                 </p>
               </div>
 
-              {/* Error Box if any */}
               {status === 'error' && (
                 <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs rounded-xl flex items-center gap-2">
                   <svg className="w-4 h-4 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -232,7 +223,6 @@ export default function BuyForm() {
                 </div>
               )}
 
-              {/* Section 1: Contact Information */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
@@ -294,7 +284,6 @@ export default function BuyForm() {
                 </div>
               </div>
 
-              {/* Section 2: Plan Duration Selection (Free Trial, 1 Month, 3 Month) */}
               <div className="pt-2">
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Plan Duration &amp; License Option <span className="text-rose-500">*</span>
@@ -330,10 +319,8 @@ export default function BuyForm() {
                 </div>
               </div>
 
-              {/* Section 3: Technical Specs (WhatsApp accounts, parallel tasks, Windows PCs) */}
               <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 
-                {/* 1. Kitne WhatsApp accounts login karne hain */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     WhatsApp Logins Needed
@@ -352,7 +339,6 @@ export default function BuyForm() {
                   <span className="text-[10px] text-slate-400 mt-1 block">How many SIMs can you link to WhatsApp?</span>
                 </div>
 
-                {/* 2. 1 time par kitne filter running karne hain */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Parallel Running Filters
@@ -370,7 +356,6 @@ export default function BuyForm() {
                   <span className="text-[10px] text-slate-400 mt-1 block">Filtering tasks running simultaneously.</span>
                 </div>
 
-                {/* 3. Kitni Windows PCs par login karna hai */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Windows PC Installations
@@ -391,7 +376,6 @@ export default function BuyForm() {
 
               </div>
 
-              {/* Section 4: Message / Additional Requirements */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Message / Special Requirements
@@ -406,7 +390,6 @@ export default function BuyForm() {
                 />
               </div>
 
-              {/* Submit Action */}
               <div className="pt-2">
                 <button
                   type="submit"

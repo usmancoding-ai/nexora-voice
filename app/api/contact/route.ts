@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
     const companyEmail = process.env.SMTP_USER || 'info.nexoravoice@gmail.com';
 
-    // 1. Email Template for Company / Admin
+    // Company booking email.
     const companyEmailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #ffffff;">
         <div style="background: #0f172a; padding: 20px; text-align: center; color: #ffffff;">
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    // 2. Email Template for Client Confirmation
+    // Client confirmation email.
     const clientEmailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #ffffff;">
         <div style="background: #0f172a; padding: 24px; text-align: center; color: #ffffff;">

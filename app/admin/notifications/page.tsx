@@ -1,87 +1,189 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Bell, Send, CheckCircle2, AlertCircle, Loader2, Lock, LogOut } from "lucide-react";
+import {
+  Bell,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  Lock,
+  LogOut,
+} from "lucide-react";
 
 export default function AdminNotificationPage() {
-  // لاگ ان اسٹیٹس
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [loginLoading, setLoginLoading] = useState(false);
 
-  // نوٹیفکیشن فارم اسٹیٹس
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [url, setUrl] = useState("/");
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<{ type: "success" | "error"; msg: string } | null>(null);
 
-  // چیک کریں کہ کیا پہلے سے لاگ ان ہے
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    msg: string;
+  } | null>(null);
+
+  const API_URL = "/api/admin/send-notification";
+
+  // Check existing session
   useEffect(() => {
-    const authSession = sessionStorage.getItem("nexora_admin_auth");
-    if (authSession === "true") {
-      setIsAuthenticated(true);
-    }
+    const checkAuth = async () => {
+      try {
+        const res = await fetch(API_URL, {
+          method: "GET",
+          credentials: "include",
+          cache: "no-store",
+        });
+
+        const data = await res.json();
+
+        setIsAuthenticated(
+          res.ok && data.authenticated === true
+        );
+      } catch {
+        setIsAuthenticated(false);
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+
+    checkAuth();
   }, []);
 
-  // لاگ ان ہینڈلر
-  const handleLogin = (e: React.FormEvent) => {
+  // Admin Login
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoginError("");
 
-    // آپ کی دی گئی کریڈینشلز
-    if (
-      loginEmail.trim().toLowerCase() === "usmancodings@gmail.com" &&
-      loginPassword === "Admin@1122??"
-    ) {
-      sessionStorage.setItem("nexora_admin_auth", "true");
+    setLoginError("");
+    setLoginLoading(true);
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          action: "login",
+          email: loginEmail.trim().toLowerCase(),
+          password: loginPassword,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setLoginError(
+          data.error || "Invalid Email or Password!"
+        );
+        return;
+      }
+
       setIsAuthenticated(true);
-    } else {
-      setLoginError("Invalid Email or Password! Access Denied.");
+      setLoginPassword("");
+      setLoginEmail("");
+    } catch {
+      setLoginError("Could not connect to the server.");
+    } finally {
+      setLoginLoading(false);
     }
   };
 
-  // لاگ آؤٹ ہینڈلر
-  const handleLogout = () => {
-    sessionStorage.removeItem("nexora_admin_auth");
-    setIsAuthenticated(false);
-    setLoginEmail("");
-    setLoginPassword("");
+  // Admin Logout
+  const handleLogout = async () => {
+    try {
+      await fetch(API_URL, {
+        method: "DELETE",
+        credentials: "include",
+      });
+    } finally {
+      setIsAuthenticated(false);
+      setLoginEmail("");
+      setLoginPassword("");
+      setStatus(null);
+    }
   };
 
-  // نوٹیفکیشن سینڈ ہینڈلر
+  // Send Notification
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!title.trim() || !message.trim()) return;
 
     setLoading(true);
     setStatus(null);
 
     try {
-      const res = await fetch("/api/admin/send-notification", {
+      const res = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, message, url }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          action: "send",
+          title,
+          message,
+          url,
+        }),
       });
 
       const data = await res.json();
 
+      if (res.status === 401 || res.status === 403) {
+        setIsAuthenticated(false);
+        setStatus({
+          type: "error",
+          msg: "Your session has expired. Please login again.",
+        });
+        return;
+      }
+
       if (res.ok) {
-        setStatus({ type: "success", msg: data.message });
+        setStatus({
+          type: "success",
+          msg:
+            data.message ||
+            "Notification sent successfully!",
+        });
+
         setTitle("");
         setMessage("");
       } else {
-        setStatus({ type: "error", msg: data.error || "Failed to send notification." });
+        setStatus({
+          type: "error",
+          msg: data.error || "Failed to send notification.",
+        });
       }
-    } catch (err) {
-      setStatus({ type: "error", msg: "Could not connect to the server." });
+    } catch {
+      setStatus({
+        type: "error",
+        msg: "Could not connect to the server.",
+      });
     } finally {
       setLoading(false);
     }
   };
 
-  // 1. اگر یوزر لاگ ان نہ ہو تو یہ لاگ ان فارم دکھائیں
+  // Authentication Loading
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center">
+        <Loader2 className="w-7 h-7 animate-spin text-emerald-400" />
+      </div>
+    );
+  }
+
+  // Login Screen
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center p-6 font-sans">
@@ -90,8 +192,14 @@ export default function AdminNotificationPage() {
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-3">
               <Lock className="w-7 h-7" />
             </div>
-            <h1 className="text-xl font-bold text-neutral-100">Admin Portal Locked</h1>
-            <p className="text-xs text-neutral-400 mt-1">Please sign in to access broadcast controls</p>
+
+            <h1 className="text-xl font-bold text-neutral-100">
+              Admin Portal Locked
+            </h1>
+
+            <p className="text-xs text-neutral-400 mt-1">
+              Please sign in to access broadcast controls
+            </p>
           </div>
 
           {loginError && (
@@ -106,11 +214,12 @@ export default function AdminNotificationPage() {
               <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
                 Admin Email
               </label>
+
               <input
                 type="email"
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="usmancodings@gmail.com"
+                placeholder="Enter admin email"
                 className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-emerald-500 transition"
                 required
               />
@@ -120,11 +229,12 @@ export default function AdminNotificationPage() {
               <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
                 Password
               </label>
+
               <input
                 type="password"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                placeholder="••••••••••••"
+                placeholder="Enter password"
                 className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-emerald-500 transition"
                 required
               />
@@ -132,10 +242,20 @@ export default function AdminNotificationPage() {
 
             <button
               type="submit"
-              className="w-full mt-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20"
+              disabled={loginLoading}
+              className="w-full mt-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-medium py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20"
             >
-              <Lock className="w-4 h-4" />
-              <span>Unlock Admin Panel</span>
+              {loginLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                <>
+                  <Lock className="w-4 h-4" />
+                  <span>Unlock Admin Panel</span>
+                </>
+              )}
             </button>
           </form>
         </div>
@@ -143,10 +263,9 @@ export default function AdminNotificationPage() {
     );
   }
 
-  // 2. جب یوزر لاگ ان ہو جائے تو اصل ایڈمن پینل دکھائیں
+  // Notification Dashboard
   return (
     <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center p-6 font-sans relative">
-      {/* Logout Button */}
       <button
         onClick={handleLogout}
         className="absolute top-6 right-6 flex items-center gap-1.5 bg-neutral-900 border border-neutral-800 hover:border-red-500/40 text-neutral-400 hover:text-red-400 px-3.5 py-2 rounded-xl text-xs transition"
@@ -160,9 +279,15 @@ export default function AdminNotificationPage() {
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <Bell className="w-6 h-6" />
           </div>
+
           <div>
-            <h1 className="text-xl font-bold text-neutral-100">Nexora Voice Broadcast</h1>
-            <p className="text-xs text-neutral-400">Send push notifications to all your subscribers</p>
+            <h1 className="text-xl font-bold text-neutral-100">
+              Nexora Voice Broadcast
+            </h1>
+
+            <p className="text-xs text-neutral-400">
+              Send push notifications to all your subscribers
+            </p>
           </div>
         </div>
 
@@ -179,6 +304,7 @@ export default function AdminNotificationPage() {
             ) : (
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
             )}
+
             <span>{status.msg}</span>
           </div>
         )}
@@ -188,6 +314,7 @@ export default function AdminNotificationPage() {
             <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
               Notification Title
             </label>
+
             <input
               type="text"
               value={title}
@@ -202,6 +329,7 @@ export default function AdminNotificationPage() {
             <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
               Notification Message
             </label>
+
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -216,6 +344,7 @@ export default function AdminNotificationPage() {
             <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
               Click Link (URL)
             </label>
+
             <input
               type="text"
               value={url}

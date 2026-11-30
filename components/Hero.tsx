@@ -3,14 +3,12 @@ import '../style.css';
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 bg-gradient-to-b from-white via-slate-50 to-slate-100/70">
-      {/* Decorative Grid & Glow */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-35 pointer-events-none" />
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-emerald-100/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-4xl mx-auto text-center">
           
-          {/* Release Badge */}
           <div className="my-class inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/5 border border-slate-900/10 text-slate-800 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm ">
             <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
             <span className="text-emerald-700 whitespace-nowrap">Multi-SIM Distributed Workspace</span>
@@ -18,7 +16,6 @@ export default function Hero() {
             <span className="whitespace-nowrap">Powered by Nexora Voice</span>
           </div>
 
-          {/* Main Title */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
             <span className="text-slate-950">WhatsApp Filter Pro</span>
             <br />
@@ -27,10 +24,8 @@ export default function Hero() {
             </span>
           </h1>
 
-          {/* Subtitle with Key Features & Persistent Auto-Save info */}
           <p className="mt-6 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto"> Connect up to <strong className="text-slate-900 font-bold">50+ WhatsApp accounts simultaneously</strong> in a unified distributed pool. Start your bulk filter and leave your PC — the software will automatically continue filtering non-stop in the background while keeping all your data 100% safe. During filtering, you can use your mobile phone normally without any worries. </p>
 
-          {/* Action CTAs */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#license-booking"
@@ -62,7 +57,6 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Key Advantage Badges */}
           <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left small-card">
             <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
               <div className="text-xs font-bold text-slate-400 uppercase whitespace-nowrap">Multi-SIM Power</div>

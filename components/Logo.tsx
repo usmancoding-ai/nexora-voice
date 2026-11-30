@@ -8,7 +8,6 @@ interface LogoProps {
 export default function Logo({ className = "h-8 w-auto", showPoweredBy = false }: LogoProps) {
   return (
     <div className="flex items-center gap-2 shrink-0 select-none">
-      {/* Stylized N Symbol with Voice Wave */}
       <svg
         viewBox="0 0 140 130"
         className="h-8 w-auto flex-shrink-0"
@@ -31,7 +30,6 @@ export default function Logo({ className = "h-8 w-auto", showPoweredBy = false }
         <circle cx="58" cy="74" r="3.5" fill="#0F172A" />
       </svg>
 
-      {/* Nexora Wordmark */}
       <div className="flex flex-col leading-none shrink-0">
         <span className="text-2xl font-black tracking-tight text-slate-900 font-sans whitespace-nowrap">
           exora

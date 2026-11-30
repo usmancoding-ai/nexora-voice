@@ -7,29 +7,24 @@ export default function DialerComingSoon() {
         
         <div className="max-w-4xl mx-auto bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-8 sm:p-12 border border-slate-700 shadow-2xl relative overflow-hidden">
           
-          {/* Subtle background effects */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10">
             
-            {/* Header Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-6">
               <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping" />
               <span>Coming Soon • Nexora Voice Telephony Suite</span>
             </div>
 
-            {/* Headline */}
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Nexora Auto &amp; Manual Dialer for Call Centers
             </h2>
 
-            {/* Description */}
             <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
               Expand your outbound sales and support workflows. Nexora Voice is introducing high-performance <strong className="text-white">Predictive Auto-Dialing</strong> and <strong className="text-white">Agent-Assisted Manual Call Modules</strong> with live SIP trunking, call recording, and real-time CRM telemetry.
             </p>
 
-            {/* Key Capabilities Grid */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium">
               <div className="bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur-sm">
                 <div className="text-indigo-300 font-bold text-sm">⚡ Predictive Auto-Dialer</div>
@@ -47,7 +42,6 @@ export default function DialerComingSoon() {
               </div>
             </div>
 
-            {/* Early Access Action */}
             <div className="mt-8 pt-6 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-xs text-slate-400">
                 Want early beta access or wholesale SIP trunking routes for your team?

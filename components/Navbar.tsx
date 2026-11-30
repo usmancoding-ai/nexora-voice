@@ -11,14 +11,12 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
           
-          {/* Brand Logo */}
           <div className="flex items-center shrink-0">
             <a href="#" className="flex items-center group">
               <Logo showPoweredBy={false} />
             </a>
           </div>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden xl:flex items-center gap-6 2xl:gap-8">
             <a
               href="#features"
@@ -69,7 +67,6 @@ export default function Navbar() {
             </a>
           </nav>
 
-          {/* Action Buttons */}
           <div className="hidden md:flex items-center gap-3 shrink-0">
             <a
               href="https://wa.me/923064814886?text=Hello%20Nexora%20Voice%2C%20I%20want%20to%20inquire%20about%20the%20WhatsApp%20Filter%20Pro%20Multi-SIM%20software."
@@ -91,7 +88,6 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile & Tablet menu toggle */}
           <div className="flex xl:hidden items-center gap-2 shrink-0">
             <a
               href="#license-booking"
@@ -118,7 +114,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Dropdown Drawer */}
       {mobileMenuOpen && (
         <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
           <a

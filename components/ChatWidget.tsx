@@ -62,7 +62,6 @@ const messagesEndRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="ai-secion fixed bottom-6 right-6 z-50 font-sans">
-      {/* فلوٹنگ ٹوگل بٹن */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
@@ -73,10 +72,8 @@ const messagesEndRef = useRef<HTMLDivElement>(null);
         </button>
       )}
 
-      {/* چیٹ ونڈو */}
       {isOpen && (
         <div className="ai-bot w-[360px] sm:w-[390px] h-[520px] bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-white animate-in fade-in slide-in-from-bottom-5 duration-300">
-          {/* ہیڈر */}
           <div className="bg-neutral-800/80 backdrop-blur px-4 py-3.5 border-b border-neutral-700 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -98,7 +95,6 @@ const messagesEndRef = useRef<HTMLDivElement>(null);
             </button>
           </div>
 
-          {/* میسجز ایریا */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
             {messages.map((msg, index) => (
               <div
@@ -129,7 +125,6 @@ const messagesEndRef = useRef<HTMLDivElement>(null);
             <div ref={messagesEndRef} />
           </div>
 
-          {/* ان پٹ فارم */}
           <form onSubmit={handleSend} className="p-3 bg-neutral-800/50 border-t border-neutral-800 flex gap-2">
             <input
               type="text"

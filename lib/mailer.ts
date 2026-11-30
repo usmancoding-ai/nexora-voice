@@ -53,7 +53,7 @@ export async function sendBookingEmails(
           
           for (let i = lines.length - 1; i >= 0; i--) {
             const line = lines[i].trim();
-            // In SMTP RFC 5321, terminal response line has 3 digits followed by SPACE
+            // SMTP multiline responses end with a three-digit code followed by a space (RFC 5321).
             if (/^\d{3} /.test(line)) {
               const code = parseInt(line.slice(0, 3), 10);
               const fullResponse = buffer;
@@ -96,18 +96,14 @@ export async function sendBookingEmails(
 
     (async () => {
       try {
-        // Initial greeting
         await readResponse();
 
-        // EHLO
         await sendCommand(`EHLO ${host}`);
 
-        // Auth
         await sendCommand('AUTH LOGIN');
         await sendCommand(Buffer.from(user).toString('base64'));
         await sendCommand(Buffer.from(pass).toString('base64'));
 
-        // Send each email sequentially on the authenticated socket
         for (const mail of emails) {
           try {
             await sendCommand(`MAIL FROM:<${user}>`);

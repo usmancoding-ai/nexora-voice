@@ -1,4 +1,3 @@
-// app/api/admin/send-notification/route.js
 import { NextResponse } from "next/server";
 import { initializeApp, getApps, cert } from "firebase-admin/app";
 import { getMessaging } from "firebase-admin/messaging";
@@ -8,7 +7,6 @@ import dns from "node:dns";
 
 dns.setDefaultResultOrder("ipv4first");
 
-// فائل کو خودکار تلاش کرنے کا فنکشن
 function getServiceAccount() {
   const possiblePaths = [
     path.join(process.cwd(), "serviceAccountKey.json"),
@@ -28,7 +26,6 @@ function getServiceAccount() {
   return null;
 }
 
-// Firebase Admin کو آن ڈیمانڈ انیشیلائز کرنا
 function ensureFirebase() {
   if (getApps().length > 0) {
     return getApps()[0];
@@ -37,7 +34,7 @@ function ensureFirebase() {
   const serviceAccount = getServiceAccount();
   if (!serviceAccount) {
     throw new Error(
-      "serviceAccountKey.json فائل نہیں ملی! براہ کرم چیک کریں کہ یہ فائل پروجیکٹ کے مین فولڈر میں موجود ہے۔"
+      "serviceAccountKey.json was not found. Make sure the file is in the project root."
     );
   }
 
@@ -54,13 +51,11 @@ export async function POST(req) {
       return NextResponse.json({ error: "Title and Message are required" }, { status: 400 });
     }
 
-    // 1. Firebase Admin کنیکٹ کریں
     const app = ensureFirebase();
     const messaging = getMessaging(app);
 
-    // 2. بغیر کسی لوپ کے لاکھوں یوزرز کو ایک سنگل کال میں نوٹیفکیشن بھیجنا
     const messagePayload = {
-      topic: "all_subscribers", // اسی گروپ/ٹاپک پر بھیجا
+      topic: "all_subscribers",
       notification: {
         title: title,
         body: message,

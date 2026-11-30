@@ -18,7 +18,6 @@ const chatModel = genAI.getGenerativeModel({
   }
 });
 
-// ویب سائٹ سے اسکریپ کیا ہوا اصل ڈیٹا فائل سے پڑھنا
 function getWebsiteOriginalData() {
   try {
     const filePath = path.join(process.cwd(), "lib", "websiteKnowledge.json");
@@ -40,7 +39,6 @@ export async function POST(req) {
       return NextResponse.json({ error: "Message is required" }, { status: 400 });
     }
 
-    // آپ کی ویب سائٹ کا 100% اصل اسکریپ شدہ ڈیٹا
     const originalSiteContent = getWebsiteOriginalData();
 
    const prompt = `
@@ -54,7 +52,7 @@ ${originalSiteContent}
 "${message}"
 
 Instructions:
-1. Casual & Goodbyes: For greetings ("Hi", "Hello"), pleasantries ("Thanks", "Okay"), or farewells ("bye", "ok by", "Allah hafiz"), reply warmly and politely (e.g., "You're welcome! Have a great day ahead!" or "Allah Hafiz! Feel free to reach out anytime."). Do NOT say "information not found" for casual chat or goodbyes.
+1. Casual & Goodbyes: For greetings ("Hi", "Hello"), pleasantries ("Thanks", "Okay"), or farewells ("bye", "goodbye"), reply warmly and politely (e.g., "You're welcome! Have a great day ahead!" or "Goodbye! Feel free to reach out anytime."). Do NOT say "information not found" for casual chat or goodbyes.
 2. Answering Questions: For actual questions, answer accurately using the website content in 2 to 3 concise sentences.
 3. Language Matching: Reply in the same language the user speaks (English, Roman Urdu, or Urdu).
 4. Missing Info: Only say "this detail is not available on the website" if the user asks a serious specific question about products/pricing that is genuinely not on the site.
