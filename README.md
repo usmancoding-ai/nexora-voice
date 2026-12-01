@@ -1,57 +1,64 @@
-# Nexora Voice — WhatsApp Filter Pro Suite (Landing Site)
+# Nexora Voice
 
-Official high-converting SaaS landing page for **WhatsApp Filter Pro**, built with Next.js 14 (App Router), Tailwind CSS, and Lucide Icons.
+A modern, responsive landing page built with Next.js, featuring a clean user interface, AI-powered chatbot integration, push notifications, and dynamic website content.
 
-## 🚀 Key Features
+## Live Demo
 
-1. **Multi-SIM Distributed Auto-Pool:**
-   - Link 1 to 50+ WhatsApp accounts simultaneously.
-   - Master Auto-Pool mode with intelligent socket auto-rotation.
+[View Live Website](https://whatsapp-filter-static-site-3qt3j9kzy.vercel.app)
 
-2. **Background 24/7 Auto-Filtering & Persistent Auto-Save:**
-   - Run bulk filters and leave your PC — filtering continues automatically in the background.
-   - 100% persistent local database storage with zero data loss.
-   - Use your mobile WhatsApp normally without disconnecting.
+## Overview
 
-3. **Country & SIM Network Number Series Generator:**
-   - Built-in series generator for Pakistan (Jazz, Telenor, Zong, Ufone), USA, UK, UAE, Saudi Arabia, and international prefixes.
+Nexora Voice is a professionally developed landing page focused on modern UI/UX, responsive design, AI integration, and user engagement.
 
-4. **License & Free Trial Booking Form:**
-   - Streamlined booking form for Free Trial, 1 Month, and 3 Months licenses.
-   - Direct intake of WhatsApp pool quantity, parallel tasks, and Windows PC machine counts.
-   - Dispatches structured receipts and email templates to `info.nexoravoice@gmail.com`.
-   - 1-Click instant WhatsApp confirmation button to `+92 306 4814886`.
+The website includes an AI-powered chatbot, Google Firebase push notifications, and a custom notification dashboard for sending notifications to subscribed users.
 
-5. **Upcoming Nexora Dialer Preview:**
-   - Dedicated preview for upcoming Predictive Auto-Dialer and Manual Softphone Dialer.
+## Features
 
-## 🛠 Local Setup & Running
+- Modern and responsive landing page
+- Clean UI/UX design
+- AI chatbot integration using Google Gemini API
+- Context-aware chatbot responses
+- MongoDB integration for website knowledge content
+- Google Firebase Push Notifications
+- Subscriber notification management
+- Custom admin notification dashboard
+- Send push notifications to subscribed users
+- Contact and inquiry forms
+- License booking interface
+- Responsive layout for desktop, tablet, and mobile
+- Reusable and maintainable components
 
-```bash
-# Install dependencies
-npm install
+## Tech Stack
 
-# Run locally in development
-npm run dev
+- **Framework:** Next.js
+- **Frontend:** React.js
+- **Styling:** Tailwind CSS
+- **Database:** MongoDB
+- **AI Integration:** Google Gemini API
+- **Push Notifications:** Firebase Cloud Messaging (FCM)
+- **Icons:** Lucide React
+- **Runtime:** Node.js
+- **Deployment:** Vercel
 
-# Build for production
-npm run build
+## AI Chatbot Integration
 
-# Start production server
-npm run start
-```
+The website features an AI chatbot powered by Google's Gemini API.
 
-## 🌐 Deploy on VPS (PM2 + CloudPanel / Nginx)
+- Gemini API integration
+- Website knowledge-based responses
+- Contextual answers related to website content
+- MongoDB integration for storing and retrieving knowledge content
 
-```bash
-# 1. Go to project directory on server
-cd /home/nexoravoice/htdocs/nexoravoice.ukdialer.online
+## Push Notification System
 
-# 2. Install and build
-npm install
-npm run build
+Integrated Google Firebase Cloud Messaging (FCM) to deliver push notifications to subscribed users.
 
-# 3. Start or reload with PM2
-pm2 restart nexoravoice-site || pm2 start npm --name "nexoravoice-site" -- start
-pm2 save
-```
+- Browser push notification integration
+- Subscriber notification support
+- Custom admin notification dashboard
+- Send notifications with custom titles and messages
+- Notification links for redirecting users
+
+---
+
+*Developed with a focus on modern web technologies, responsive UI/UX, AI integration, and notification systems.*
