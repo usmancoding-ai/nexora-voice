@@ -120,14 +120,19 @@ function getServiceAccount() {
 function ensureFirebase() {
   if (getApps().length > 0) return getApps()[0];
 
-  const serviceAccount = getServiceAccount();
+  const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
 
-  if (!serviceAccount) {
-    throw new Error("serviceAccountKey.json was not found");
+  if (!serviceAccountJson) {
+    throw new Error("FIREBASE_SERVICE_ACCOUNT_KEY is missing");
   }
 
+  const serviceAccount = JSON.parse(serviceAccountJson);
+
   return initializeApp({
-    credential: cert(serviceAccount),
+    credential: cert({
+      ...serviceAccount,
+      privateKey: serviceAccount.private_key.replace(/\\n/g, "\n"),
+    }),
   });
 }
 
